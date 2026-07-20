@@ -1,0 +1,17 @@
+# STM32 build files
+Debug/
+Release/
+
+# CubeIDE generated files
+.settings/
+
+# Temporary files
+*.log
+*.csv
+
+# Editor files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
