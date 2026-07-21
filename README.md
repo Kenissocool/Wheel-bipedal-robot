@@ -45,7 +45,7 @@ The objective of REXI is to design and develop a wheel-bipedal robot capable of 
 * AS5047P magnetic encoder feedback
 * ODrive motor communication
 * Bluetooth communication
-* Modular software architecture
+
 
 ---
 
@@ -110,7 +110,7 @@ Together, the cascade controller enables stable balancing while maintaining the 
 <b>Figure 3.</b> Leg control architecture.
 </p>
 
-The leg controller regulates the position of the Dynamixel MX-106 servos to control the robot's leg mechanism. During the current stage of development, the controller maintains the desired leg posture while balancing. Future work will integrate dynamic leg motion for terrain adaptation and walking.
+The leg controller regulates the position of the Dynamixel MX-106 servos to control the robot's leg mechanism. During the current stage of development, the controller maintains the desired leg posture while balancing to acheive terrain adaptation.
 
 ---
 
@@ -141,8 +141,8 @@ Wheel-Bipedal-Robot/
 * STM32CubeIDE
 * STM32 HAL
 * C Programming Language
-* Git
-* GitHub
+* STM32CubeMonitor
+* Odrivetool
 
 ---
 
@@ -162,51 +162,7 @@ Wheel-Bipedal-Robot/
 
 ---
 
-# 📈 Current Status
 
-| Feature                  |     Status     |
-| ------------------------ | :------------: |
-| Embedded Firmware        |   ✅ Complete   |
-| Cascade PID Controller   |   ✅ Complete   |
-| IMU Integration          |   ✅ Complete   |
-| Encoder Feedback         |   ✅ Complete   |
-| ODrive Communication     |   ✅ Complete   |
-| Bluetooth Communication  |   ✅ Complete   |
-| Hardware Prototype       |   ✅ Complete   |
-| LQR Controller           | 🚧 In Progress |
-| ROS 2 Integration        |   📅 Planned   |
-| Raspberry Pi Integration |   📅 Planned   |
-| Autonomous Navigation    |   📅 Planned   |
-
----
-
-# 📷 Gallery
-
-<p align="center">
-  <img src="images/rexi_balancing.jpg" width="45%">
-  <img src="images/rexi_side.jpg" width="45%">
-</p>
-
-<p align="center">
-Balancing experiment (left) and completed hardware prototype (right).
-</p>
-
----
-
-# 🚀 Future Work
-
-Future development will focus on:
-
-* Implementing an LQR balancing controller
-* Comparing PID and LQR performance
-* Improving disturbance rejection
-* ROS 2 integration
-* Raspberry Pi companion computer
-* Vision-based perception
-* SLAM and autonomous navigation
-* Dynamic walking and terrain adaptation
-
----
 
 # 🙏 Acknowledgements
 
