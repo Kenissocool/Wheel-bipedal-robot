@@ -1,121 +1,90 @@
-# Wheel-bipedal-robot REXI
+# Wheel-Bipedal Robot (REXI)
 
-A two-wheel-legged self-balancing robot developed using the **STM32F407** microcontroller. This project focuses on developing a stable balancing controller using **PID control**, modular embedded software, and sensor feedback. The platform is designed to be expandable for future research, including **LQR control**, **ROS 2**, and autonomous navigation.
+<p align="center">
+  <img src="images/wheelbipedal.png" width="700">
+</p>
 
-This is my senior year project REXI wheel bipedal robot. This robot was inspire by ascento and impulse wheel bipedal robot.
+A two-wheel-legged self-balancing robot developed using the **STM32F407** microcontroller. REXI combines the speed and efficiency of wheeled locomotion with the terrain adaptability of legged robots. This project was developed as my senior-year Robotics Engineering project and was inspired by robots such as **Ascento** and **Impulse**.
+
 ---
 
-## Project Overview
+# Project Overview
 
-The goal of this project is to design and implement a wheel-bipedal robot capable of maintaining balance while providing a flexible software architecture for future control algorithms and robotics research.
+The objective of this project is to design and implement a wheel-bipedal robot capable of maintaining dynamic balance while providing a platform for advanced control research. The project also compares the performance of two closed-loop control algorithms: **PID** and **LQR**.
 
-Current features include:
+### Current Features
 
 * PID balance controller
 * STM32F407 embedded firmware
 * BNO055 IMU integration
-* Wheel encoder feedback
+* AS5047P encoder feedback
 * ODrive motor communication
-* CAN communication
 * Bluetooth communication
 * Modular software architecture
 
 ---
 
-## Hardware Overview
+# Hardware Overview
 
-### Main Controller
+The hardware architecture of **REXI** consists of a central controller, sensing devices, actuators, and supporting electronics. The STM32F407 collects sensor data, executes the balancing controller, and sends commands to the motor controllers in real time.
 
-* STM32F407VGT6 Microcontroller
+<p align="center">
+  <img src="images/wheelbipedal_hardware_overview.png" width="800">
+</p>
 
-### Sensors
+**Figure 1. Hardware architecture of the REXI wheel-bipedal robot.**
 
-* BNO055 IMU
-* Quadrature Wheel Encoder
+The main hardware components include:
 
-### Motor System
-
-* BLDC Motors
-* ODrive Motor Controller
-
-### Communication
-
-* CAN Bus
-* Bluetooth UART
-
-### Additional Hardware
-
-* WS2812 RGB LEDs
-* Custom PCB and supporting electronics
+* **STM32F407VGT6** – Main embedded controller.
+* **BNO055 IMU** – Measures robot orientation.
+* **AS5047P Magnetic Encoders** – Measure wheel position and velocity.
+* **ODrive Motor Controller** – Controls the brushless hub motors.
+* **Scooter Hub Motors** – Provide balancing and locomotion.
+* **Dynamixel MX-106 Servos** – Control the leg joints.
+* **Bluetooth Module** – Wireless monitoring and tuning.
+* **WS2812 RGB LEDs** – System status indication.
+* **Custom PCB** – Integrates peripherals and power distribution.
 
 ---
 
-## Software Overview
+# Control Architecture
 
-The firmware is written in **C** using **STM32CubeIDE** and the STM32 HAL libraries.
+The balancing controller estimates the robot's orientation using IMU and encoder feedback. The PID controller computes the control effort required to stabilize the robot and sends motor commands through the ODrive controller.
 
-### Software Modules
-
-| Module    | Description                             |
-| --------- | --------------------------------------- |
-| PID       | Balance controller                      |
-| BNO055    | IMU driver and orientation measurement  |
-| Encoder   | Wheel position and velocity measurement |
-| ODrive    | Motor controller communication          |
-| CAN       | CAN bus communication                   |
-| Bluetooth | Wireless communication                  |
-| Utility   | Common helper functions                 |
+<p align="center">
+  <img src="images/control_architecture.png" width="700">
+</p>
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
-Core/
-├── Inc/
-└── Src/
-
-customlib/
-├── Inc/
-│   ├── pid.h
-│   ├── bno055.h
-│   ├── odrive_function_code.h
-│   └── ...
-└── Src/
-    ├── pid.c
-    ├── bno055.c
-    ├── odrive_function_code.c
-    └── ...
+Wheel-Bipedal-Robot/
+├── Core/
+│   ├── Inc/
+│   └── Src/
+│
+├── customlib/
+│   ├── Inc/
+│   └── Src/
+│
+├── Drivers/
+│
+├── images/
+│   ├── rexi_robot.jpg
+│   ├── hardware_overview.png
+│   ├── software_overview.png
+│   └── control_architecture.png
+│
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## Control Architecture
-
-```text
-Target Angle
-      │
-      ▼
- PID Controller
-      │
-      ▼
- Motor Command
-      │
-      ▼
- ODrive Motor Controller
-      │
-      ▼
- BLDC Motors
-      ▲
-      │
-Encoder + IMU Feedback
-```
-
-The robot estimates its orientation using the BNO055 IMU and wheel encoder feedback. The PID controller calculates the required motor command to maintain balance.
-
----
-
-## Development Environment
+# Development Environment
 
 * STM32CubeIDE
 * STM32 HAL
@@ -125,33 +94,55 @@ The robot estimates its orientation using the BNO055 IMU and wheel encoder feedb
 
 ---
 
-## Current Status
+# Current Status
 
-* ✅ Embedded firmware implemented
-* ✅ PID controller implemented
-* ✅ IMU integration
-* ✅ Encoder feedback
-* ✅ CAN communication
-* ✅ ODrive communication
-* 🚧 LQR controller (planned)
-* 🚧 ROS 2 integration (planned)
-* 🚧 Autonomous navigation (planned)
+| Feature                 |     Status     |
+| ----------------------- | :------------: |
+| Embedded Firmware       |        ✅       |
+| PID Controller          |        ✅       |
+| IMU Integration         |        ✅       |
+| Encoder Feedback        |        ✅       |
+| ODrive Communication    |        ✅       |
+| Bluetooth Communication |        ✅       |
+| LQR Controller          | 🚧 In Progress |
+| ROS 2 Integration       |   📅 Planned   |
+| Autonomous Navigation   |   📅 Planned   |
 
 ---
 
-## Future Improvements
+# Future Work
 
-* Implement LQR balancing controller
-* Improve balance performance
+Future development of REXI will focus on:
+
+* Implementing an LQR balancing controller
+* Improving dynamic stability and disturbance rejection
 * ROS 2 integration
 * Raspberry Pi companion computer
+* Vision-based perception
 * SLAM and autonomous navigation
-* Vision-based control
+* Dynamic walking and terrain adaptation
 
 ---
 
-## Author
+# Gallery
+
+<p align="center">
+  <img src="images/rexi_balancing.jpg" width="45%">
+  <img src="images/rexi_side.jpg" width="45%">
+</p>
+
+---
+
+# Acknowledgements
+
+This project was inspired by the development of modern wheel-legged robots, particularly **Ascento** and **Impulse**, while being independently designed and implemented as an academic robotics engineering project.
+
+---
+
+# Author
 
 **Terapat Charoenwattanalead**
 
-If you have any questions or suggestions, feel free to open an Issue or submit a Pull Request.
+Robotics Engineering
+
+If you have any questions, suggestions, or feedback, feel free to open an Issue or submit a Pull Request.
