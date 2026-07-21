@@ -1,7 +1,7 @@
 # 🤖 REXI - Wheel-Bipedal Robot
 
 <p align="center">
-  <img src="images/wheelbipedal.png" width="750">
+  <img src="images/wheelbipedal.png" width="600">
 </p>
 
 <p align="center">
