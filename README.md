@@ -26,12 +26,9 @@ The objective of REXI is to design and develop a wheel-bipedal robot capable of 
 
 ### Current Features
 
-* Cascade PID balancing controller
-* STM32F407 embedded firmware
-* BNO055 IMU integration
-* AS5047P magnetic encoder feedback
-* ODrive motor communication
-* Bluetooth communication
+* Diff drive locomotion
+* Slope climbing ( one leg )
+* Slope climbing ( both leg )
 
 
 ---
