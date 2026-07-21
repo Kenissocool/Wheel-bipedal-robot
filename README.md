@@ -18,24 +18,11 @@ REXI is a two-wheel-legged self-balancing robot developed as a senior-year Robot
 
 ---
 
-# 🚀 Highlights
-
-* 🤖 Two-wheel-legged self-balancing robot
-* ⚙️ STM32F407 real-time embedded controller
-* 🎯 Cascade PID balancing controller
-* 🛞 ODrive-controlled BLDC hub motors
-* 🧭 BNO055 IMU and AS5047P magnetic encoder feedback
-* 📡 Bluetooth monitoring and parameter tuning
-* 🔧 Modular firmware written entirely in C
-* 📈 Designed as a platform for future PID and LQR controller comparison
-
----
-
 # 📖 Project Overview
 
 Wheel-legged robots combine the speed and energy efficiency of wheeled locomotion with the terrain adaptability of legged robots. Compared to conventional mobile robots, this configuration enables efficient movement on flat surfaces while maintaining the capability to negotiate uneven terrain.
 
-The objective of REXI is to design and develop a wheel-bipedal robot capable of maintaining dynamic balance while serving as a research platform for advanced control algorithms. The current implementation focuses on a cascade PID controller, while future work will investigate LQR control, ROS 2 integration, and autonomous navigation.
+The objective of REXI is to design and develop a wheel-bipedal robot capable of maintaining dynamic balance while serving as a research platform for advanced control algorithms.
 
 ### Current Features
 
@@ -139,10 +126,9 @@ Wheel-Bipedal-Robot/
 # 🛠 Development Environment
 
 * STM32CubeIDE
-* STM32 HAL
-* C Programming Language
 * STM32CubeMonitor
 * Odrivetool
+* Mathlab
 
 ---
 
@@ -158,7 +144,6 @@ Wheel-Bipedal-Robot/
 | Motor Driver         | ODrive                  |
 | Drive Motor          | Scooter Hub Motor       |
 | Leg Actuator         | Dynamixel MX-106        |
-| Communication        | CAN Bus, UART Bluetooth |
 
 ---
 
